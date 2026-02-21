@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alex Carter | Interactive Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <nav class="nav container">
+        <a class="logo" href="#top">Alex<span>.</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">🌙</button>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero container reveal">
+        <p class="eyebrow">Frontend Developer • UI Engineer</p>
+        <h1>Hi, I’m Alex. I build <span id="typedText"></span></h1>
+        <p class="hero-copy">
+          I craft high-performance web experiences with clean architecture,
+          delightful animations, and accessible design.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-secondary">Let’s Talk</a>
+        </div>
+      </section>
+
+      <section class="about container reveal" id="about">
+        <h2>About Me</h2>
+        <p>
+          I’m a product-minded developer focused on creating beautiful interfaces
+          that solve real problems. I enjoy bridging design and engineering,
+          shipping polished web apps, and mentoring teams on frontend best
+          practices.
+        </p>
+      </section>
+
+      <section class="skills container reveal" id="skills">
+        <h2>Skills</h2>
+        <div class="skill-grid">
+          <article>
+            <h3>Languages</h3>
+            <p>JavaScript, TypeScript, HTML, CSS</p>
+          </article>
+          <article>
+            <h3>Frameworks</h3>
+            <p>React, Next.js, Vue, Tailwind CSS</p>
+          </article>
+          <article>
+            <h3>Tooling</h3>
+            <p>Vite, Webpack, Jest, Playwright, GitHub Actions</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="projects container reveal" id="projects">
+        <div class="section-head">
+          <h2>Featured Projects</h2>
+          <div class="filters" id="projectFilters">
+            <button class="filter active" data-filter="all">All</button>
+            <button class="filter" data-filter="web">Web Apps</button>
+            <button class="filter" data-filter="ui">UI Systems</button>
+            <button class="filter" data-filter="tools">Tools</button>
+          </div>
+        </div>
+
+        <div class="project-grid" id="projectGrid">
+          <article class="project-card" data-type="web">
+            <h3>SaaS Analytics Dashboard</h3>
+            <p>Realtime metrics dashboard with role-based access and exports.</p>
+            <button class="project-btn" data-project="dashboard">Quick View</button>
+          </article>
+          <article class="project-card" data-type="ui">
+            <h3>Design System Kit</h3>
+            <p>Reusable component library with full documentation and tokens.</p>
+            <button class="project-btn" data-project="design-system">Quick View</button>
+          </article>
+          <article class="project-card" data-type="tools">
+            <h3>Performance Audit CLI</h3>
+            <p>Automated Lighthouse and accessibility checks for CI pipelines.</p>
+            <button class="project-btn" data-project="audit-cli">Quick View</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact container reveal" id="contact">
+        <h2>Contact</h2>
+        <form id="contactForm" novalidate>
+          <label>
+            Name
+            <input type="text" name="name" required minlength="2" />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required />
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows="5" required minlength="10"></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p id="formMessage" class="form-message" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <dialog id="projectModal" class="modal">
+      <article>
+        <button id="closeModal" class="modal-close" aria-label="Close modal">✕</button>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDescription"></p>
+      </article>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
